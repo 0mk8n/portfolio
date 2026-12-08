@@ -460,3 +460,10 @@ function nextPageTwo() {
 
 // Initialize by showing the first page
 showPageTwo(currentPage2);
+
+const bug = document.querySelector('.css-bug');
+document.querySelectorAll('video').forEach(v => {
+    v.addEventListener('play', () => bug.style.visibility = 'hidden');
+    v.addEventListener('pause', () => bug.style.visibility = 'visible');
+    v.addEventListener('ended', () => bug.style.visibility = 'visible');
+});

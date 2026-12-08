@@ -60,7 +60,7 @@
             <div class="projects-container">
                 <div class="project-entry" onclick="showProject(11)">
                     <div class="project-image"> <img src="fotos/nacht/DSCF5094.JPG"></div>
-                    <div class="project-description">text</div>
+                    <div class="project-description">Als de Nacht Begint te Leven - afstudeer project</div>
                 </div>
                 <div class="project-entry" onclick="showProject(1)">
                     <div class="project-image"> <img src="export202508041801038390.jpg"></div>
@@ -91,7 +91,7 @@
                     <div class="project-description">Aderen, botten en huid - het ontzichtbare zichtbaar gemaakt</div>
                 </div>
                 <div class="project-entry" onclick="showProject(8)">
-                    <div class="project-image"><img srcset="fotos/ratenduif/IMG-20241213-WA0053.jpg"></div>
+                    <div class="project-image"><img src="fotos/ratenduif/IMG-20241213-WA0053.jpg"></div>
                     <div class="project-description">Rat en Duif - een fotoshoot</div>
                 </div>
                 <div class="project-entry" onclick="showProject(9)">
@@ -153,9 +153,12 @@
     <div class="project-detail">
         <button class="back-btn" onclick="goBack()">← Terug</button>
         <div class="project-title">De Kop en de Staart - een korte film</div>
-        <div class="project-text">
-            Binnenkort meer informatie!
-        </div>
+            <video class="video" position="center" controls width="100%" style="max-width: 900px; height: auto;">
+        <source src="fotos/dekopendestaart.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+        </video>
+        <div class="project-text">De Kop en de Staart is mijn stage project geweest. Het is een korte film waarin ik wilde experimenteren met het medium film en 
+            specifiek ook met animatie en de verschillende manieren waarop je kan animeren. </div>
     </div>
 </section>
 
@@ -166,7 +169,7 @@
         <div class="project-text">
             Geinspireerd door de manier waarop schimmel groeit, altijd zoekend naar wegen die af te leggen zijn, heb ik een stop motion filmpje gemaakt. Met vezels van Nederlandse schapenwol die met elkaar verstrengeld zijn, door het spinnen en vilten ervan. Net als schimmels is ons leven constant in beweging. We waren, zijn en zullen altijd deel zijn van het onbegrensde bestaan. <br> Met Bo Lemmens als model.
         </div>
-                <video controls width="100%" style="max-width: 800px; height: auto;">
+                <video class="video" controls width="100%" style="max-width: 800px; height: auto;">
         <source src="fotos/wol/BASM.mp4" type="video/mp4">
         Your browser does not support the video tag.
         </video>
@@ -392,7 +395,7 @@ Wie of wat leeft er eigenlijk in die eindeloze nacht?
         <div class="project-detail-image"><img src="fotos/nacht/DSCF5110.JPG"></div>
         <div class="project-detail-image"><img src="fotos/nacht/DSCF5138.JPG"></div>
         <div class="project-detail-image"><img src="fotos/nacht/DSCF5153.JPG"></div>
-        Ik heb een serie poppenkostuums gemaakt die de verhouding tussen pop en poppenspeler doen vervagen. Net zoals de duisternis van de nacht je blik doet vervagen en je bijvoorbeeld gezichten gaat zien in levenloze objecten.
+        <div class="project-text">Ik heb een serie poppenkostuums gemaakt die de verhouding tussen pop en poppenspeler doen vervagen. Net zoals de duisternis van de nacht je blik doet vervagen en je bijvoorbeeld gezichten gaat zien in levenloze objecten. </div>
 <div class="project-text">Mijn project gaat niet louter om het beeld, maar om het gevoel dat het beeld oproept. Een gevoel dat omschreven kan worden als nostalgie, duisternis of kinderlijkheid, maar dat ook doet beseffen dat geen woorden het exacte gevoel kunnen vatten. Ik wil je laten beseffen dat je fantasie deel is van jouw ervaring en dus deel van jouw realiteit. Ik benadruk hiermee dat beeld haar eigen taal is en dat je het niet altijd moet willen vertalen naar iets behapbaars. Laat de nacht in al haar vaagheid bestaan, ervaar het en weet dat het écht is. </div>
 
         <div class="project-detail-image"><img src="fotos/nacht/DSCF5158-1.jpg"></div>
@@ -413,10 +416,60 @@ Wie of wat leeft er eigenlijk in die eindeloze nacht?
         <div class="project-detail-image"><img src="fotos/nacht/DSCF5555.JPG"></div>
     </div>
 </section>
-</section>
 
     </main>
+<script>
+window.addEventListener('load', () => {
+    document.querySelectorAll('.project-detail').forEach(detail => {
+        let run = [];
 
+        const flush = () => {
+            let i = 0;
+            while (i < run.length) {
+                const isPortrait = el => {
+                    const img = el.querySelector('img');
+                    return img.naturalHeight > img.naturalWidth;
+                };
+                const portrait = isPortrait(run[i]);
+                const max = portrait ? 3 : 2;
+                const group = [run[i]];
+
+                while (group.length < max &&
+                       run[i + group.length] &&
+                       isPortrait(run[i + group.length]) === portrait) {
+                    group.push(run[i + group.length]);
+                }
+
+                if (group.length > 1) {
+                    const row = document.createElement('div');
+                    row.className = 'project-images-row';
+                    group[0].before(row);
+                    group.forEach(el => row.appendChild(el));
+                }
+                i += group.length;
+            }
+            run = [];
+        };
+
+        Array.from(detail.children).forEach(el => {
+            if (el.matches('.project-detail-image') && !el.classList.contains('solo')) {
+                run.push(el);
+            } else {
+                flush(); // tekst, video of iets anders onderbreekt de reeks
+            }
+        });
+        flush();
+    });
+
+    // beeldverhouding instellen voor alle rijen (ook je handmatige rij bij project 2)
+    document.querySelectorAll('.project-images-row .project-detail-image').forEach(box => {
+        const img = box.querySelector('img');
+        if (img.naturalHeight) {
+            box.style.setProperty('--ratio', img.naturalWidth / img.naturalHeight);
+        }
+    });
+});
+</script>
     <script src="script.js"></script>
   </div>
 </body>
